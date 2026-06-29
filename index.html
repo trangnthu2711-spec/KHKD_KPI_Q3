@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>V64 — Bảng Điều Hành Quý 3 / 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --canvas:#EFE9DC;
+    --paper:#FAF7EF;
+    --ink:#20242B;
+    --ink-soft:#5B6270;
+    --denim:#2E3A59;
+    --denim-deep:#1B2438;
+    --thread:#C9962E;
+    --thread-deep:#9C741E;
+    --alert:#A8423C;
+    --good:#3E6B4F;
+    --line: rgba(32,36,43,0.14);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:var(--canvas);color:var(--ink);font-family:'IBM Plex Sans',sans-serif;}
+  body{
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(32,36,43,0.05) 1px, transparent 1px);
+    background-size: 14px 14px;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px 80px;}
+
+  /* HERO */
+  .hero{
+    background:var(--denim-deep);
+    color:var(--paper);
+    padding:56px 24px 40px;
+    margin-bottom:0;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute; inset:0;
+    background-image: repeating-linear-gradient(135deg, rgba(255,255,255,0.025) 0 2px, transparent 2px 10px);
+  }
+  .hero-inner{max-width:1080px;margin:0 auto;position:relative;z-index:1;}
+  .tag{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--thread);
+    border:1px solid rgba(201,150,46,0.5);
+    border-radius:999px;
+    padding:5px 14px;
+    margin-bottom:22px;
+  }
+  .tag::before{content:"●"; font-size:9px;}
+  h1.display{
+    font-family:'Big Shoulders Display',sans-serif;
+    font-weight:800;
+    font-size:clamp(34px,5.4vw,58px);
+    line-height:1.02;
+    margin:0 0 10px;
+    letter-spacing:-.01em;
+    text-transform:uppercase;
+  }
+  .hero-sub{color:rgba(250,247,239,0.65); font-size:15px; max-width:640px; margin-bottom:34px;}
+  .hero-stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:1px; background:rgba(255,255,255,0.12); border-radius:10px; overflow:hidden;}
+  .stat{background:rgba(255,255,255,0.04); padding:18px 18px 16px;}
+  .stat .num{font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:22px; color:var(--thread);}
+  .stat .lbl{font-size:11.5px; color:rgba(250,247,239,0.55); margin-top:4px; text-transform:uppercase; letter-spacing:.06em;}
+
+  /* STITCH DIVIDER — signature element */
+  .stitch{
+    height:18px; position:relative;
+    background:
+      linear-gradient(90deg, transparent 0, transparent 6px, var(--thread) 6px, var(--thread) 14px, transparent 14px) 0 50%/20px 2px repeat-x,
+      linear-gradient(90deg, transparent 0, transparent 6px, var(--thread) 6px, var(--thread) 14px, transparent 14px) 0 calc(50% + 5px)/20px 2px repeat-x;
+    opacity:.55;
+  }
+  .stitch.dark{filter:invert(1) brightness(0.6) sepia(1) hue-rotate(15deg);}
+
+  /* NAV TABS as fabric swatches */
+  .tabs{display:flex; gap:10px; margin:34px 0 28px; flex-wrap:wrap;}
+  .tab-btn{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px; font-weight:500; letter-spacing:.03em;
+    background:var(--paper);
+    border:1.5px solid var(--ink);
+    border-radius:3px;
+    padding:10px 18px;
+    cursor:pointer;
+    position:relative;
+    transition:.15s;
+  }
+  .tab-btn::before{
+    content:""; position:absolute; top:5px; left:5px; width:5px; height:5px; border-radius:50%;
+    background:var(--canvas); border:1px solid var(--ink);
+  }
+  .tab-btn.active{background:var(--denim); color:var(--paper); border-color:var(--denim);}
+  .tab-btn.active::before{background:var(--thread); border-color:var(--thread);}
+
+  .panel{display:none;}
+  .panel.active{display:block;}
+
+  section{margin:36px 0;}
+  h2.section-title{
+    font-family:'Big Shoulders Display',sans-serif;
+    font-weight:800; text-transform:uppercase;
+    font-size:24px; letter-spacing:.01em;
+    color:var(--denim-deep);
+    margin:0 0 4px;
+    display:flex; align-items:baseline; gap:10px;
+  }
+  h2.section-title .no{color:var(--thread-deep); font-family:'IBM Plex Mono',monospace; font-size:14px;}
+  p.note{color:var(--ink-soft); font-size:13.5px; max-width:680px; margin:6px 0 18px; line-height:1.55;}
+  .callout{
+    background:rgba(201,150,46,0.12);
+    border-left:3px solid var(--thread);
+    padding:12px 16px;
+    font-size:13.5px;
+    color:var(--ink);
+    border-radius:0 4px 4px 0;
+    margin:14px 0 20px;
+    line-height:1.55;
+  }
+  .callout b{color:var(--thread-deep);}
+  .warn{
+    background:rgba(168,66,60,0.08);
+    border-left:3px solid var(--alert);
+    padding:12px 16px;
+    font-size:13.5px;
+    border-radius:0 4px 4px 0;
+    margin:14px 0 20px;
+    line-height:1.55;
+  }
+  .warn b{color:var(--alert);}
+
+  /* TABLE */
+  .tbl-wrap{overflow-x:auto; border:1px solid var(--line); border-radius:6px; background:var(--paper);}
+  table{width:100%; border-collapse:collapse; font-size:13.5px;}
+  thead th{
+    background:var(--denim); color:var(--paper);
+    font-family:'IBM Plex Mono',monospace; font-weight:500;
+    text-align:left; padding:10px 12px; font-size:12px; letter-spacing:.03em; text-transform:uppercase;
+    white-space:nowrap;
+  }
+  tbody td{padding:9px 12px; border-bottom:1px solid var(--line); vertical-align:top;}
+  tbody tr:last-child td{border-bottom:none;}
+  tbody tr:hover{background:rgba(46,58,89,0.04);}
+  td.num, th.num{font-family:'IBM Plex Mono',monospace; text-align:right; white-space:nowrap;}
+  td.center{text-align:center;}
+  .w-badge{
+    display:inline-block; font-family:'IBM Plex Mono',monospace; font-size:12px;
+    background:var(--denim); color:var(--paper); border-radius:3px; padding:2px 8px;
+  }
+  .total-row td{font-weight:700; background:rgba(46,58,89,0.06);}
+
+  /* RAMP CHART */
+  .ramp{display:flex; gap:14px; align-items:flex-end; height:160px; margin:18px 0 8px; padding:0 4px;}
+  .ramp-col{flex:1; display:flex; flex-direction:column; align-items:center; gap:8px;}
+  .ramp-bar{
+    width:100%; max-width:90px; background:linear-gradient(180deg, var(--denim) 0%, var(--denim-deep) 100%);
+    border-radius:4px 4px 0 0; position:relative;
+  }
+  .ramp-bar .val{
+    position:absolute; top:-26px; left:0; right:0; text-align:center;
+    font-family:'IBM Plex Mono',monospace; font-size:12px; font-weight:600; color:var(--denim-deep);
+  }
+  .ramp-lbl{font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--ink-soft); text-align:center;}
+  .ramp-lbl b{display:block; color:var(--ink); font-size:13px;}
+
+  /* DEPT ACCORDION */
+  .dept{border:1px solid var(--line); border-radius:6px; margin-bottom:14px; background:var(--paper); overflow:hidden;}
+  .dept-head{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:16px 18px; cursor:pointer; user-select:none;
+    background:linear-gradient(90deg, rgba(46,58,89,0.05), transparent);
+  }
+  .dept-head h3{
+    font-family:'Big Shoulders Display',sans-serif; font-weight:800; text-transform:uppercase;
+    font-size:18px; margin:0; color:var(--denim-deep); letter-spacing:.01em;
+  }
+  .dept-head .meta{font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--ink-soft);}
+  .dept-head .chevron{font-family:'IBM Plex Mono',monospace; font-size:16px; color:var(--thread-deep); transition:.2s;}
+  .dept.open .chevron{transform:rotate(45deg);}
+  .dept-body{display:none; padding:0 18px 18px;}
+  .dept.open .dept-body{display:block;}
+  .pos-block{margin:18px 0;}
+  .pos-block h4{
+    font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:13.5px;
+    color:var(--denim); text-transform:uppercase; letter-spacing:.02em;
+    margin:0 0 8px; padding-bottom:6px; border-bottom:1.5px dashed var(--thread);
+  }
+
+  footer{
+    text-align:center; padding:30px 0; color:var(--ink-soft); font-size:12px;
+    font-family:'IBM Plex Mono',monospace;
+  }
+
+  @media (max-width:640px){
+    .ramp{height:130px;}
+    h1.display{font-size:30px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <span class="tag">V-SIXTYFOUR · NỘI BỘ · CẬP NHẬT THÁNG 6/2026</span>
+    <h1 class="display">Bảng Điều Hành Quý 3 — Tăng Trưởng &amp; KPI</h1>
+    <p class="hero-sub">Kế hoạch doanh thu Quý 3/2026 và hệ thống KPI theo từng vị trí cho 5 phòng ban. Tài liệu dùng để theo dõi tiến độ chung — số liệu cần đối soát định kỳ với Amis/POS/Seller Center.</p>
+    <div class="hero-stats">
+      <div class="stat"><div class="num">4,05 tỷ</div><div class="lbl">Doanh thu mục tiêu Q3</div></div>
+      <div class="stat"><div class="num">+20%</div><div class="lbl">Tăng trưởng vs baseline</div></div>
+      <div class="stat"><div class="num">44tr/ngày</div><div class="lbl">Mục tiêu ngày (TB Q3)</div></div>
+      <div class="stat"><div class="num">5 / 25+</div><div class="lbl">Phòng ban / Vị trí KPI hóa</div></div>
+    </div>
+  </div>
+</div>
+<div class="stitch"></div>
+
+<div class="wrap">
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="rev">01 · Kế hoạch Doanh thu</button>
+    <button class="tab-btn" data-tab="kpi">02 · Hệ thống KPI theo Vị trí</button>
+  </div>
+
+  <!-- ===================== PANEL 1: REVENUE ===================== -->
+  <div class="panel active" id="panel-rev">
+
+    <section>
+      <h2 class="section-title"><span class="no">§1.1</span> Quy đổi mục tiêu Quý 3</h2>
+      <p class="note">44.000.000 VNĐ/ngày là mục tiêu <b>sau khi đã cộng +20%</b> tăng trưởng so với trung bình 3 tháng gần nhất (T3–T5/2026).</p>
+      <div class="tbl-wrap">
+        <table>
+          <tbody>
+            <tr><td>Baseline (TB 3 tháng gần nhất, suy ra)</td><td class="num">36.666.667 VNĐ/ngày</td></tr>
+            <tr><td>Tăng trưởng mục tiêu</td><td class="num">+20%</td></tr>
+            <tr><td>Số ngày Quý 3 (T7: 31 + T8: 31 + T9: 30)</td><td class="num">92 ngày</td></tr>
+            <tr class="total-row"><td>Doanh thu mục tiêu / ngày (TB Q3)</td><td class="num">44.000.000 VNĐ</td></tr>
+            <tr class="total-row"><td>Tổng doanh thu mục tiêu Quý 3</td><td class="num">≈ 4.048.000.000 VNĐ</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="warn"><b>Cảnh báo dữ liệu:</b> Báo cáo lương nội bộ T1–T4/2026 cho thấy doanh thu thực ghi nhận thấp hơn baseline suy ra ở trên (T3 ≈1,10 tỷ, T4 ≈0,85 tỷ → ~30–37tr/ngày). Đề nghị Kế toán đối soát lại số T5/2026 từ Amis trước khi chốt chính thức — sai baseline sẽ làm lệch toàn bộ KPI doanh thu phía dưới.</div>
+    </section>
+
+    <div class="stitch"></div>
+
+    <section>
+      <h2 class="section-title"><span class="no">§1.2</span> Phân bổ theo tháng — mô hình Ramp-up</h2>
+      <p class="note">Không chia đều 1/3 mỗi tháng. Tăng dần theo nhịp thị trường: làm nóng → chuẩn → cao điểm tựu trường/đầu Thu-Đông. <i>(Logic ngành phổ quát — chưa kiểm chứng bằng dữ liệu mùa vụ lịch sử thật của V64, cần đối chiếu Amis 2024–2025 cùng kỳ.)</i></p>
+
+      <div class="ramp">
+        <div class="ramp-col">
+          <div class="ramp-bar" style="height:95px;"><div class="val">1.307tr</div></div>
+          <div class="ramp-lbl"><b>Tháng 7</b>+15% · 31 ngày</div>
+        </div>
+        <div class="ramp-col">
+          <div class="ramp-bar" style="height:124px;"><div class="val">1.364tr</div></div>
+          <div class="ramp-lbl"><b>Tháng 8</b>+20% · 31 ngày</div>
+        </div>
+        <div class="ramp-col">
+          <div class="ramp-bar" style="height:130px;"><div class="val">1.375tr</div></div>
+          <div class="ramp-lbl"><b>Tháng 9</b>+25% · 30 ngày</div>
+        </div>
+      </div>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Tháng</th><th class="num">Số ngày</th><th class="num">Mức tăng</th><th class="num">DT/ngày</th><th class="num">DT/tháng</th></tr></thead>
+          <tbody>
+            <tr><td>Tháng 7</td><td class="num">31</td><td class="num">+15%</td><td class="num">42.166.667</td><td class="num">1.307.166.667</td></tr>
+            <tr><td>Tháng 8</td><td class="num">31</td><td class="num">+20%</td><td class="num">44.000.000</td><td class="num">1.364.000.000</td></tr>
+            <tr><td>Tháng 9</td><td class="num">30</td><td class="num">+25%</td><td class="num">45.833.333</td><td class="num">1.375.000.000</td></tr>
+            <tr class="total-row"><td>Tổng Q3</td><td class="num">92</td><td class="num">~+20% TB</td><td class="num">44.000.000</td><td class="num">4.046.166.667</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="stitch"></div>
+
+    <section>
+      <h2 class="section-title"><span class="no">§1.3</span> Phân bổ theo kênh: Offline / Online</h2>
+      <p class="note">Tỷ lệ 55% Offline / 45% Online dựa trên tài liệu KPI nội bộ trước đây. <b>Chưa có dữ liệu doanh thu thực phân theo kênh T3–T5/2026 để kiểm chứng</b> — đề nghị đối soát lại với Kế toán.</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Kênh</th><th class="num">Tỷ trọng</th><th class="num">Tháng 7</th><th class="num">Tháng 8</th><th class="num">Tháng 9</th><th class="num">Tổng Q3</th></tr></thead>
+          <tbody>
+            <tr><td>Offline — 5 cửa hàng</td><td class="num">55%</td><td class="num">718.941.667</td><td class="num">750.200.000</td><td class="num">756.250.000</td><td class="num">2.225.391.667</td></tr>
+            <tr><td>Online — TikTok / Shopee / Meta</td><td class="num">45%</td><td class="num">588.225.000</td><td class="num">613.800.000</td><td class="num">618.750.000</td><td class="num">1.820.775.000</td></tr>
+            <tr class="total-row"><td>Tổng</td><td class="num">100%</td><td class="num">1.307.166.667</td><td class="num">1.364.000.000</td><td class="num">1.375.000.000</td><td class="num">4.046.166.667</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout"><b>Mỗi cửa hàng (chia đều tạm tính, 5 CH):</b> ≈ 148 triệu/tháng · ≈ 4,9 triệu/ngày/CH — Trưởng phòng Kinh doanh cần re-phân bổ theo năng lực thực tế từng mặt bằng (Lotte Q7, Aeon Hải Phòng, Lotte Phan Thiết, Vạn Hạnh, Sense City không cùng lưu lượng khách).</div>
+    </section>
+
+  </div>
+
+  <!-- ===================== PANEL 2: KPI ===================== -->
+  <div class="panel" id="panel-kpi">
+
+    <p class="note" style="margin-top:0;">Bấm vào tên phòng ban để mở/đóng. Mỗi vị trí có 4–5 KPI cốt lõi, trọng số % và tiêu chuẩn đo lường gắn với mục tiêu doanh thu Quý 3 ở Tab 01.</p>
+
+    <!-- KINH DOANH -->
+    <div class="dept open">
+      <div class="dept-head" onclick="toggleDept(this)">
+        <h3>A · Phòng Kinh doanh</h3>
+        <span class="meta">6 vị trí · ~26 nhân sự &nbsp;<span class="chevron">+</span></span>
+      </div>
+      <div class="dept-body">
+
+        <div class="pos-block">
+          <h4>A1 — Trưởng phòng Kinh doanh</h4>
+          <div class="tbl-wrap"><table>
+            <thead><tr><th>#</th><th>KPI</th><th class="num">Trọng số</th><th>Cách đo</th><th>Tần suất</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Tổng doanh thu toàn kênh</td><td class="num"><span class="w-badge">30%</span></td><td>DT thực tế/tháng vs mục tiêu (Tab 01)</td><td>Tháng</td></tr>
+              <tr><td>2</td><td>Doanh thu Offline 5 CH</td><td class="num"><span class="w-badge">20%</span></td><td>Tổng DT 5 CH/tháng vs 55% mục tiêu</td><td>Tháng</td></tr>
+              <tr><td>3</td><td>Doanh thu Online</td><td class="num"><span class="w-badge">20%</span></td><td>Tổng GMV Online/tháng vs 45% mục tiêu</td><td>Tháng</td></tr>
+              <tr><td>4</td><td>Tỷ lệ chuyển đổi tổng hợp (CVR)</td><td class="num"><span class="w-badge">15%</span></td><td>Khách mua/khách ghé (Offline) + đơn/visitor (Online)</td><td>Tuần</td></tr>
+              <tr><td>5</td><td>Biên lợi nhuận gộp sau khuyến mãi/phí sàn</td><td class="num"><span class="w-badge">15%</span></td><td>(DT − giá vốn − phí sàn − CP khuyến mãi)/DT</td><td>Tháng</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+
+        <div class="pos-block">
+          <h4>A2 — Cửa hàng trưởng (×5)</h4>
+          <div class="tbl-wrap"><table>
+            <thead><tr><th>#</th><th>KPI</th><th class="num">Trọng số</th><th>Cách đo</th><th>Tần suất</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Doanh thu cửa hàng/tháng</td><td class="num"><span class="w-badge">35%</span></td><td>DT thực thu tại CH vs target riêng từng CH</td><td>Tháng</td></tr>
+              <tr><td>2</td><td>Tỷ lệ chuyển đổi tại điểm bán</td><td class="num"><span class="w-badge">25%</span></td><td>Khách mua/khách vào</td><td>Tuần</td></tr>
+              <tr><td>3</td><td>Sai lệch tồn kho khi kiểm kê</td><td class="num"><span class="w-badge">20%</span></td><td>|Tồn thực − tồn hệ thống|/tồn hệ thống</td><td>Tháng</td></tr>
+              <tr><td>4</td><td>Điểm trưng bày (VM) đúng chuẩn</td><td class="num"><span class="w-badge">10%</span></td><td>Đánh giá định kỳ từ Marketing/QC</td><td>Tháng</td></tr>
+              <tr><td>5</td><td>Turnover nhân viên CH</td><td class="num"><span class="w-badge">10%</span></td><td>NV nghỉ tự nguyện/tổng NV CH/năm</td><td>Quý</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+
+        <div class="pos-block">
+          <h4>A3 — Nhân viên bán hàng (×15)</h4>
+          <div class="tbl-wrap"><table>
+            <thead><tr><th>#</th><th>KPI</th><th class="num">Trọng số</th><th>Cách đo</th><th>Tần suất</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Doanh số cá nhân/tháng</td><td class="num"><span class="w-badge">45%</span></td><td>Tổng giá trị đơn chốt được</td><td>Tháng</td></tr>
+              <tr><td>2</td><td>Tỷ lệ upsell/cross-sell</td><td class="num"><span class="w-badge">25%</span></td><td>Số đơn ≥2 SP/tổng đơn cá nhân</td><td>Tháng</td></tr>
+              <tr><td>3</td><td>Điểm đánh giá phục vụ khách hàng</td><td class="num"><span class="w-badge">15%</span></td><td>Feedback khách sau mua</td><td>Tháng</td></tr>
+              <tr><td>4</td><td>Chuyên cần đúng giờ</td><td class="num"><span class="w-badge">15%</span></td><td>Số ngày vắng không phép</td><td>Tháng</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+
+        <div class="pos-block">
+          <h4>A4 — Hotlive (×3)</h4>
+          <div class="tbl-wrap"><table>
+            <thead><tr><th>#</th><th>KPI</th><th class="num">Trọng số</th><th>Cách đo</th><th>Tần suất</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Doanh thu/phiên live</td><td class="num"><span class="w-badge">35%</span></td><td>GMV phiên/số phiên</td><td>Ngày</td></tr>
+              <tr><td>2</td><td>Số phiên live/tháng</td><td class="num"><span class="w-badge">20%</span></td><td>Tổng phiên TikTok+Shopee Live ≥90 phút</td><td>Tháng</td></tr>
+              <tr><td>3</td><td>Tỷ lệ chốt đơn trong live (CVR live)</td><td class="num"><span class="w-badge">25%</span></td><td>Đơn chốt/người xem</td><td>Tuần</td></tr>
+              <tr><td>4</td><td>Tỷ lệ hủy/hoàn đơn sau live</td><td class="num"><span class="w-badge">20%</span></td><td>Đơn hủy/tổng đơn từ live</td><td>Tháng</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+
+        <div class="pos-block">
+          <h4>A5 — Trợ live (×2)</h4>
+          <div class="tbl-wrap"><table>
+            <thead><tr><th>#</th><th>KPI</th><th class="num">Trọng số</th><th>Cách đo</th><th>Tần suất</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Tỷ lệ phản hồi bình luận/inbox trong live</td><td class="num"><span class="w-badge">30%</span></td><td>Bình luận được trả lời/tổng bình luận</td><td>Ngày</td></tr>
+              <tr><td>2</td><td>Tốc độ chuẩn bị sản phẩm lên live</td><td class="num"><span class="w-badge">25%</span></td><td>Thời gian setup so với kế hoạch</td><td>Ngày</td></tr>
+              <tr><td>3</td><td>Tỷ lệ lỗi đơn (sai mã SP/size)</td><td class="num"><span class="w-badge">25%</span></td><td>Số đơn lỗi/tổng đơn</td><td>Tuần</td></tr>
+              <tr><td>4</td><td>Chuyên cần</td><td class="num"><span class="w-badge">20%</span></td><td>Số ngày vắng không phép</td><td>Tháng</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+
+        <div class="pos-block">
+          <h4>A6 — Nhân viên CSKH (×2)</h4>
+          <div class="tbl-wrap"><table>
+            <thead><tr><th>#</th><th>KPI</th><th class="num">Trọng số</th><th>Cách đo</th><th>Tần suất</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Thời gian phản hồi đầu tiên (FRT)</td><td class="num"><span class="w-badge">30%</span></td><td>TB thời gian trả lời inbox FB/Zalo/Shopee</td><td>Ngày</td></tr>
+              <tr><td>2</td><td>Tỷ lệ giải quyết khiếu nại thành công</td><td class="num"><span class="w-badge">25%</span></td><td>Khiếu nại xử lý xong/tổng</td><td>Tuần</td></tr>
+              <tr><td>3</td><td>Tỷ lệ khách quay lại sau chăm sóc</td><td class="num"><span class="w-badge">25%</span></td><td>Khách mua ≥2 lần/tổng khách theo dõi</td><td>Quý</td></tr>
+              <tr><td>4</td><td>CSAT sau hỗ trợ</td><td class="num"><span class="w-badge">20%</span></td><td>Khảo sát ngắn sau xử lý</td><td>Tháng</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SẢN PHẨM -->
+    <div class="dept">
+      <div class="dept-head" onclick="toggleDept(this)">
+        <h3>B · Phòng Sản phẩm</h3>
+        <span class="meta">1 vị trí &nbsp;<span class="chevron">+</span></span>
+      </div>
+      <div class="dept-body">
+        <div class="pos-block">
+          <h4>B1 — Trưởng phòng Sản phẩm</h4>
+          <div class="tbl-wrap"><table>
+            <thead><tr><th>#</th><th>KPI</th><th class="num">Trọng số</th><th>Cách đo</th><th>Tần suất</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Tỷ lệ hàng về đúng hạn so với kế hoạch</td><td class="num"><span class="w-badge">25%</span></td><td>SKU về đúng deadline/tổng</td><td>Tháng</td></tr>
+              <tr><td>2</td><td>Sell-through rate</td><td class="num"><span class="w-badge">25%</span></td><td>SL bán/SL nhập trong kỳ</td><td>Tháng</td></tr>
+              <tr><td>3</td><td>Biên lợi nhuận gộp theo SKU mới</td><td class="num"><span class="w-badge">20%</span></td><td>(Giá bán − giá vốn)/giá bán, SKU launch trong quý</td><td>Quý</td></tr>
+              <tr><td>4</td><td>Tỷ lệ lỗi/đổi trả do sản phẩm</td><td class="num"><span class="w-badge">15%</span></td><td>Đơn đổi trả do lỗi SP/tổng đơn</td><td>Tháng</td></tr>
+              <tr><td>5</td><td>Lead time thiết kế → lên kệ</td><td class="num"><span class="w-badge">15%</span></td><td>Số ngày trung bình</td><td>Quý</td></tr>
+            </tbody>
+          </table></div>
+          <div class="warn">V64 hiện thiếu vị trí Merchandiser/QA riêng — Trưởng phòng Sản phẩm đang gánh kiêm nhiệm. Rủi ro năng lực thực thi cần báo cáo BGĐ.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MARKETING -->
+    <div class="dept">
+      <div class="dept-head" onclick="toggleDept(this)">
+        <h3>C · Phòng Marketing</h3>
+        <span class="meta">3 vị trí &nbsp;<span class="chevron">+</span></span>
+      </div>
+      <div class="dept-body">
+
+        <div class="pos-block">
+          <h4>C1 — Trưởng phòng Marketing</h4>
+          <div class="tbl-wrap"><table>
+            <thead><tr><th>#</th><th>KPI</th><th class="num">Trọng số</th><th>Cách đo</th><th>Tần suất</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>ROAS toàn kênh</td><td class="num"><span class="w-badge">30%</span></td><td>DT từ Ads/Chi phí Ads</td><td>Tuần</td></tr>
+              <tr><td>2</td><td>Chi phí Marketing/Doanh thu (MCR)</td><td class="num"><span class="w-badge">20%</span></td><td>Tổng CP MKT/Tổng DT</td><td>Tháng</td></tr>
+              <tr><td>3</td><td>Traffic chất lượng dẫn về sàn/web</td><td class="num"><span class="w-badge">20%</span></td><td>Số visitor + tỷ lệ traffic → đơn</td><td>Tuần</td></tr>
+              <tr><td>4</td><td>Content/lịch live phối hợp đúng hạn với KD</td><td class="num"><span class="w-badge">15%</span></td><td>Content calendar hoàn thành đúng hạn</td><td>Tuần</td></tr>
+              <tr><td>5</td><td>Mức độ nhận diện thương hiệu</td><td class="num"><span class="w-badge">15%</span></td><td>Tổng reach + engagement rate</td><td>Tháng</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+
+        <div class="pos-block">
+          <h4>C2 — Marketing Executive</h4>
+          <div class="tbl-wrap"><table>
+            <thead><tr><th>#</th><th>KPI</th><th class="num">Trọng số</th><th>Cách đo</th><th>Tần suất</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Chiến dịch ads triển khai đúng kế hoạch</td><td class="num"><span class="w-badge">30%</span></td><td>Campaign launch đúng hạn/tổng</td><td>Tuần</td></tr>
+              <tr><td>2</td><td>ROAS chiến dịch phụ trách</td><td class="num"><span class="w-badge">30%</span></td><td>DT/CP từng campaign</td><td>Tuần</td></tr>
+              <tr><td>3</td><td>Tỷ lệ KOL/affiliate đăng đúng deadline</td><td class="num"><span class="w-badge">20%</span></td><td>Tracking sheet KOL</td><td>Tuần</td></tr>
+              <tr><td>4</td><td>Báo cáo hiệu suất ads đúng hạn</td><td class="num"><span class="w-badge">20%</span></td><td>Báo cáo tuần gửi đúng lịch</td><td>Tuần</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+
+        <div class="pos-block">
+          <h4>C3 — Designer</h4>
+          <div class="tbl-wrap"><table>
+            <thead><tr><th>#</th><th>KPI</th><th class="num">Trọng số</th><th>Cách đo</th><th>Tần suất</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Ấn phẩm/video hoàn thành đúng deadline</td><td class="num"><span class="w-badge">35%</span></td><td>Bài giao đúng hạn/tổng kế hoạch</td><td>Tuần</td></tr>
+              <tr><td>2</td><td>Chất lượng ấn phẩm (duyệt lần đầu)</td><td class="num"><span class="w-badge">25%</span></td><td>Số lần phải sửa lại/tổng ấn phẩm</td><td>Tuần</td></tr>
+              <tr><td>3</td><td>Hiệu suất content (engagement rate TB)</td><td class="num"><span class="w-badge">25%</span></td><td>Like+comment+share/reach</td><td>Tháng</td></tr>
+              <tr><td>4</td><td>Hỗ trợ visual cho live/cửa hàng đúng tiến độ</td><td class="num"><span class="w-badge">15%</span></td><td>Bàn giao banner/key visual đúng hạn</td><td>Tuần</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- TÀI CHÍNH KẾ TOÁN -->
+    <div class="dept">
+      <div class="dept-head" onclick="toggleDept(this)">
+        <h3>D · Phòng Tài chính – Kế toán</h3>
+        <span class="meta">2 vị trí &nbsp;<span class="chevron">+</span></span>
+      </div>
+      <div class="dept-body">
+
+        <div class="pos-block">
+          <h4>D1 — Trưởng phòng TCKT kiêm Kế toán trưởng</h4>
+          <div class="tbl-wrap"><table>
+            <thead><tr><th>#</th><th>KPI</th><th class="num">Trọng số</th><th>Cách đo</th><th>Tần suất</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Độ chính xác báo cáo P&amp;L theo tháng</td><td class="num"><span class="w-badge">25%</span></td><td>Số lần phải điều chỉnh sau khi chốt/tổng kỳ</td><td>Tháng</td></tr>
+              <tr><td>2</td><td>Tỷ lệ chi phí vận hành/doanh thu (OPEX ratio)</td><td class="num"><span class="w-badge">25%</span></td><td>Tổng OPEX/Tổng DT</td><td>Tháng</td></tr>
+              <tr><td>3</td><td>Thời gian chốt sổ/báo cáo tháng</td><td class="num"><span class="w-badge">20%</span></td><td>Số ngày từ cuối tháng đến khi có báo cáo</td><td>Tháng</td></tr>
+              <tr><td>4</td><td>Tuân thủ thuế/BHXH đúng hạn</td><td class="num"><span class="w-badge">15%</span></td><td>Số lần nộp/kê khai trễ</td><td>Tháng</td></tr>
+              <tr><td>5</td><td>Dòng tiền thực tế vs kế hoạch</td><td class="num"><span class="w-badge">15%</span></td><td>Cash flow thực/kế hoạch</td><td>Tháng</td></tr>
+            </tbody>
+          </table></div>
+          <div class="warn">Phòng TCKT chỉ 2 người cho quy mô công ty hiện tại, chưa có vị trí kiểm soát nội bộ riêng — điểm rủi ro tài chính cao nhất đã ghi nhận trước đó.</div>
+        </div>
+
+        <div class="pos-block">
+          <h4>D2 — Nhân viên Kế toán đối soát doanh thu</h4>
+          <div class="tbl-wrap"><table>
+            <thead><tr><th>#</th><th>KPI</th><th class="num">Trọng số</th><th>Cách đo</th><th>Tần suất</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Độ chính xác đối soát DT các kênh</td><td class="num"><span class="w-badge">35%</span></td><td>Sai lệch Amis/POS/Seller Center vs thực thu</td><td>Tuần</td></tr>
+              <tr><td>2</td><td>Thời gian đối soát hoàn tất sau mỗi kỳ</td><td class="num"><span class="w-badge">25%</span></td><td>Số ngày từ cuối kỳ đến khi đối soát xong</td><td>Tuần</td></tr>
+              <tr><td>3</td><td>Số lỗi/sai sót phát hiện và xử lý</td><td class="num"><span class="w-badge">25%</span></td><td>Sai sót phát hiện/đã xử lý đúng hạn</td><td>Tuần</td></tr>
+              <tr><td>4</td><td>Báo cáo công nợ sàn TMĐT đúng hạn</td><td class="num"><span class="w-badge">15%</span></td><td>Báo cáo công nợ Shopee/TikTok đúng lịch</td><td>Tháng</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- NHÂN SỰ -->
+    <div class="dept">
+      <div class="dept-head" onclick="toggleDept(this)">
+        <h3>E · Phòng Nhân sự</h3>
+        <span class="meta">2 vị trí &nbsp;<span class="chevron">+</span></span>
+      </div>
+      <div class="dept-body">
+
+        <div class="pos-block">
+          <h4>E1 — Trưởng bộ phận Nhân sự</h4>
+          <div class="tbl-wrap"><table>
+            <thead><tr><th>#</th><th>KPI</th><th class="num">Trọng số</th><th>Cách đo</th><th>Tần suất</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Tỷ lệ tuyển dụng đúng hạn theo định biên</td><td class="num"><span class="w-badge">25%</span></td><td>Vị trí tuyển đúng hạn/tổng kế hoạch</td><td>Quý</td></tr>
+              <tr><td>2</td><td>Tỷ lệ nghỉ việc toàn công ty</td><td class="num"><span class="w-badge">20%</span></td><td>Số nghỉ tự nguyện/tổng NV/năm</td><td>Quý</td></tr>
+              <tr><td>3</td><td>Tiến độ triển khai hệ thống KPI/SOP</td><td class="num"><span class="w-badge">20%</span></td><td>% phòng ban đã áp dụng KPI + ký xác nhận</td><td>Quý</td></tr>
+              <tr><td>4</td><td>Tỷ lệ nhân viên đạt KPI theo kỳ</td><td class="num"><span class="w-badge">20%</span></td><td>NV đạt ≥80% KPI/tổng NV</td><td>Tháng</td></tr>
+              <tr><td>5</td><td>Điểm gắn kết nhân viên (Engagement)</td><td class="num"><span class="w-badge">15%</span></td><td>Khảo sát nội bộ</td><td>Quý/Năm</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+
+        <div class="pos-block">
+          <h4>E2 — Nhân viên IT</h4>
+          <div class="tbl-wrap"><table>
+            <thead><tr><th>#</th><th>KPI</th><th class="num">Trọng số</th><th>Cách đo</th><th>Tần suất</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Thời gian xử lý sự cố hệ thống</td><td class="num"><span class="w-badge">35%</span></td><td>TB thời gian từ báo lỗi đến xử lý xong</td><td>Tháng</td></tr>
+              <tr><td>2</td><td>Uptime hệ thống bán hàng (POS/web)</td><td class="num"><span class="w-badge">30%</span></td><td>% thời gian hệ thống hoạt động ổn định</td><td>Tháng</td></tr>
+              <tr><td>3</td><td>Tỷ lệ yêu cầu hỗ trợ nội bộ xử lý đúng hạn</td><td class="num"><span class="w-badge">20%</span></td><td>Ticket xử lý đúng SLA/tổng ticket</td><td>Tháng</td></tr>
+              <tr><td>4</td><td>Bảo mật dữ liệu (số sự cố)</td><td class="num"><span class="w-badge">15%</span></td><td>Số sự cố phát hiện/năm</td><td>Quý</td></tr>
+            </tbody>
+          </table></div>
+          <div class="warn">Phòng IT gần như trống — 1 người duy nhất gánh toàn bộ hạ tầng công ty. Rủi ro năng lực thực thi cần báo cáo BGĐ trước khi áp KPI nghiêm ngặt.</div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<footer>V-SIXTYFOUR · Phòng Hành chính Nhân sự · Tài liệu nội bộ, cần đối soát số liệu định kỳ với Amis/POS/Seller Center trước khi dùng để tính lương/thưởng.</footer>
+
+<script>
+  document.querySelectorAll('.tab-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('panel-'+btn.dataset.tab).classList.add('active');
+    });
+  });
+  function toggleDept(headEl){
+    headEl.parentElement.classList.toggle('open');
+  }
+</script>
+
+</body>
+</html>
